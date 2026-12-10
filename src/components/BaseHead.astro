@@ -53,6 +53,10 @@ const jsonLd = article
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={new URL('rss.xml', SITE_URL)} />
+{/* AI 도구용 글 목록. 사이트 전체 목록이라 개별 글이 아닌 홈에만 건다. */}
+{Astro.url.pathname === '/' && (
+  <link rel="alternate" type="text/plain" title={`${SITE_TITLE} 글 목록 (llms.txt)`} href={new URL('llms.txt', SITE_URL)} />
+)}
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
